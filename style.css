@@ -32,59 +32,114 @@ main {
 }
 
 nav {
-  width: 100%;
-  background-color: #fffefb;
+  position: sticky;
+  top: 20px;
+  z-index: 1000;
+  width: calc(100% - 40px);
+  max-width: 1880px;
+  margin: 20px auto 0;
+  height: 86px;
+  background: #fff;
+  border-radius: 23px;
+  border: 1px solid #000;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+  padding: 0 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: Reckless;
-  padding: 0.8rem 1rem;
-  font-size: 0.8rem;
-  position: sticky;
+  font-family: Reckless, serif;
+  transition: box-shadow 0.3s ease;
 }
 
-nav i {
-  font-size: 2rem;
-  width: 33%;
+nav i#menu-icon {
+  font-size: 1.8rem;
 }
 
 nav .nav-part-1 {
-  gap: 1rem;
-  width: 33%;
   display: none;
+  align-items: center;
+  gap: 38px;
 }
 
 .nav-part-1 h3 {
-  font-weight: 300;
+  font-family: Reckless, serif;
+  font-size: 21px;
+  font-weight: 400;
+  color: #000;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-part-1 h3::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1.5px;
+  background: #000;
+  transition: width 0.3s ease;
+  border-radius: 1px;
+}
+
+.nav-part-1 h3:hover {
+  color: #555;
+}
+
+.nav-part-1 h3:hover::after {
+  width: 100%;
 }
 
 nav .nav-part-2 {
-  width: 20%;
-  height: auto;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
+  align-items: center;
+  height: 100%;
 }
 
 .nav-part-2 img {
-  width: 100%;
-  object-fit: cover;
+  width: auto;
+  height: 48px;
+  object-fit: contain;
 }
 
 .nav-part-3 {
   display: flex;
-  width: 30%;
-  gap: 2rem;
   align-items: center;
-  justify-content: end;
+  gap: 36px;
 }
 
 .nav-part-3 h3 {
-  font-weight: 300;
+  font-family: Figtree, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #000;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  white-space: nowrap;
   display: none;
 }
 
+.nav-part-3 h3:hover {
+  color: #666;
+}
+
 .nav-part-3 svg {
-  width: 30px;
-  height: 30px;
+  width: 22px;
+  height: auto;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.nav-part-3 svg:hover {
+  opacity: 0.7;
 }
 
 #section-1 {
@@ -748,6 +803,7 @@ nav .nav-part-2 {
   background-color: #2a2857;
   color: white;
 }
+
 .nice-badge {
   background-color: transparent;
   border: 2px solid #000;
@@ -818,7 +874,7 @@ nav .nav-part-2 {
   display: flex;
   flex-direction: column;
   border-radius: 0.5rem;
-    overflow: hidden;
+  overflow: hidden;
   border: 2px solid #2a2857;
 }
 
@@ -1183,39 +1239,16 @@ nav .nav-part-2 {
 }
 
 @media (min-width: 1024px) {
-  nav {
-    padding: 0.5rem 1rem;
+  nav i#menu-icon {
+    display: none;
   }
 
   nav .nav-part-1 {
     display: flex;
-    width: 30%;
-  }
-
-  nav i {
-    display: none;
-  }
-
-  .nav-part-1 h3,
-  .nav-part-3 h3 {
-    font-size: 1.5rem;
-    font-weight: 300;
-  }
-
-  nav .nav-part-2 {
-    width: 5%;
-  }
-
-  .nav-part-3 {
-    width: 40%;
-    gap: 1rem;
-    justify-content: end;
-    align-items: end;
   }
 
   .nav-part-3 h3 {
     display: block;
-    white-space: nowrap;
   }
 
   #section-1 {
